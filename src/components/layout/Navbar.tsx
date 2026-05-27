@@ -27,29 +27,46 @@ export function Navbar() {
   const [q, setQ] = useState("");
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center gap-4 px-4">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="md:hidden"><Menu className="h-5 w-5" /></Button>
+            <Button variant="ghost" size="icon" className="md:hidden text-muted-foreground"><Menu className="h-5 w-5" /></Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-72">
-            <nav className="mt-8 flex flex-col gap-2">
-              {navLinks.map((l) => (
-                <Link key={l.to} to={l.to} className="rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
-                  {l.label}
-                </Link>
-              ))}
+            <div className="mt-8 flex items-center gap-2 border-b pb-4">
+              <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-hero">
+                <Store className="h-4 w-4 text-primary-foreground" />
+              </div>
+              <span className="text-sm font-bold">Bazar</span>
+            </div>
+            <nav className="mt-4 flex flex-col gap-1">
+              {navLinks.map((l) => {
+                const active = pathname === l.to;
+                return (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
             </nav>
           </SheetContent>
         </Sheet>
 
-        <Link to="/" className="flex items-center gap-2">
-          <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-hero shadow-elegant">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-hero shadow-elegant">
             <Store className="h-5 w-5 text-primary-foreground" />
           </div>
           <div className="hidden flex-col leading-tight sm:flex">
-            <span className="text-base font-bold tracking-tight">Bazar Porteño</span>
+            <span className="text-base font-bold tracking-tight">Bazar</span>
             <span className="text-[10px] uppercase tracking-widest text-muted-foreground">CABA · Argentina</span>
           </div>
         </Link>
@@ -58,8 +75,15 @@ export function Navbar() {
           {navLinks.map((l) => {
             const active = pathname === l.to;
             return (
-              <Link key={l.to} to={l.to}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"}`}>
+              <Link
+                key={l.to}
+                to={l.to}
+                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+              >
                 {l.label}
               </Link>
             );
@@ -72,36 +96,36 @@ export function Navbar() {
         >
           <div className="relative w-full">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar productos, marcas..." className="pl-9" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar productos, marcas..." className="pl-9 border-border/60 bg-muted/50 focus-visible:bg-background" />
           </div>
         </form>
 
-        <div className="ml-auto flex items-center gap-1 md:ml-2">
-          <Button variant="ghost" size="icon" onClick={toggle} aria-label="Cambiar tema">
+        <div className="flex items-center gap-0.5">
+          <Button variant="ghost" size="icon" onClick={toggle} aria-label="Cambiar tema" className="text-muted-foreground hover:text-foreground">
             {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
 
           <Link to="/favoritos">
-            <Button variant="ghost" size="icon" className="relative">
+            <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
               <Heart className="h-5 w-5" />
-              {favCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full px-1 text-[10px]">{favCount}</Badge>}
+              {favCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full bg-primary/10 px-1 text-[10px] text-primary">{favCount}</Badge>}
             </Button>
           </Link>
 
           <Link to="/carrito">
-            <Button variant="ghost" size="icon" className="relative">
+            <Button variant="ghost" size="icon" className="relative text-muted-foreground hover:text-foreground">
               <ShoppingCart className="h-5 w-5" />
-              {cartCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full bg-primary px-1 text-[10px]">{cartCount}</Badge>}
+              {cartCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full bg-primary px-1 text-[10px] text-primary-foreground">{cartCount}</Badge>}
             </Button>
           </Link>
 
           {isAuthenticated && user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
-                  <Avatar className="h-8 w-8">
+                <Button variant="ghost" size="icon" className="ml-1 rounded-full">
+                  <Avatar className="h-8 w-8 ring-2 ring-primary/20">
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback>{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
+                    <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
@@ -120,7 +144,7 @@ export function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link to="/login"><Button size="sm" className="ml-1">Ingresar</Button></Link>
+            <Link to="/login"><Button size="sm" className="ml-2 bg-primary/90 hover:bg-primary">Ingresar</Button></Link>
           )}
         </div>
       </div>
