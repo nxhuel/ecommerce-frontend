@@ -1,0 +1,129 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ShoppingCart, Heart, User, Menu, Search, Store, Sun, Moon, LayoutDashboard, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useCartStore } from "@/store/cart";
+import { useFavoritesStore } from "@/store/favorites";
+import { useAuthStore } from "@/store/auth";
+import { useThemeStore } from "@/store/theme";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+
+const navLinks = [
+  { to: "/", label: "Inicio" },
+  { to: "/catalogo", label: "Catálogo" },
+  { to: "/favoritos", label: "Favoritos" },
+];
+
+export function Navbar() {
+  const cartCount = useCartStore((s) => s.items.reduce((a, i) => a + i.qty, 0));
+  const favCount = useFavoritesStore((s) => s.ids.length);
+  const { user, isAuthenticated, logout } = useAuthStore();
+  const { theme, toggle } = useThemeStore();
+  const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const [q, setQ] = useState("");
+
+  return (
+    <header className="sticky top-0 z-40 w-full border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center gap-4 px-4">
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden"><Menu className="h-5 w-5" /></Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-72">
+            <nav className="mt-8 flex flex-col gap-2">
+              {navLinks.map((l) => (
+                <Link key={l.to} to={l.to} className="rounded-md px-3 py-2 text-sm font-medium hover:bg-accent">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
+
+        <Link to="/" className="flex items-center gap-2">
+          <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-hero shadow-elegant">
+            <Store className="h-5 w-5 text-primary-foreground" />
+          </div>
+          <div className="hidden flex-col leading-tight sm:flex">
+            <span className="text-base font-bold tracking-tight">Bazar Porteño</span>
+            <span className="text-[10px] uppercase tracking-widest text-muted-foreground">CABA · Argentina</span>
+          </div>
+        </Link>
+
+        <nav className="ml-4 hidden items-center gap-1 md:flex">
+          {navLinks.map((l) => {
+            const active = pathname === l.to;
+            return (
+              <Link key={l.to} to={l.to}
+                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${active ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"}`}>
+                {l.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <form
+          className="ml-auto hidden flex-1 max-w-md md:flex"
+          onSubmit={(e) => { e.preventDefault(); if (q.trim()) window.location.href = `/catalogo?q=${encodeURIComponent(q.trim())}`; }}
+        >
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar productos, marcas..." className="pl-9" />
+          </div>
+        </form>
+
+        <div className="ml-auto flex items-center gap-1 md:ml-2">
+          <Button variant="ghost" size="icon" onClick={toggle} aria-label="Cambiar tema">
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+
+          <Link to="/favoritos">
+            <Button variant="ghost" size="icon" className="relative">
+              <Heart className="h-5 w-5" />
+              {favCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full px-1 text-[10px]">{favCount}</Badge>}
+            </Button>
+          </Link>
+
+          <Link to="/carrito">
+            <Button variant="ghost" size="icon" className="relative">
+              <ShoppingCart className="h-5 w-5" />
+              {cartCount > 0 && <Badge className="absolute -right-1 -top-1 h-5 min-w-5 justify-center rounded-full bg-primary px-1 text-[10px]">{cartCount}</Badge>}
+            </Button>
+          </Link>
+
+          {isAuthenticated && user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarFallback>{user.name.slice(0,2).toUpperCase()}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>
+                  <div className="font-semibold">{user.name}</div>
+                  <div className="text-xs text-muted-foreground capitalize">{user.role}</div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild><Link to="/perfil"><User className="mr-2 h-4 w-4" />Mi perfil</Link></DropdownMenuItem>
+                {(user.role === "owner" || user.role === "staff") && (
+                  <DropdownMenuItem asChild><Link to="/admin"><LayoutDashboard className="mr-2 h-4 w-4" />Dashboard</Link></DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={logout}><LogOut className="mr-2 h-4 w-4" />Cerrar sesión</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to="/login"><Button size="sm" className="ml-1">Ingresar</Button></Link>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

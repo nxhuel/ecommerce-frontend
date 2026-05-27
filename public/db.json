@@ -1,0 +1,87 @@
+{
+  "roles": [
+    { "id": "r-owner", "name": "owner", "label": "Dueño" },
+    { "id": "r-staff", "name": "staff", "label": "Empleado" },
+    { "id": "r-customer", "name": "customer", "label": "Cliente" }
+  ],
+  "permissions": [
+    { "id": "p1", "key": "products:manage", "roles": ["owner", "staff"] },
+    { "id": "p2", "key": "categories:manage", "roles": ["owner", "staff"] },
+    { "id": "p3", "key": "employees:manage", "roles": ["owner"] },
+    { "id": "p4", "key": "customers:view", "roles": ["owner", "staff"] },
+    { "id": "p5", "key": "orders:manage", "roles": ["owner", "staff"] },
+    { "id": "p6", "key": "metrics:view", "roles": ["owner"] },
+    { "id": "p7", "key": "settings:manage", "roles": ["owner"] },
+    { "id": "p8", "key": "shop:buy", "roles": ["customer", "owner", "staff"] }
+  ],
+  "users": [
+    { "id": "u1", "name": "Sofía Álvarez", "email": "owner@bazar.com.ar", "password": "owner123", "role": "owner", "avatar": "https://i.pravatar.cc/120?img=47", "phone": "+54 11 4555-1010", "createdAt": "2024-01-12", "address": "Av. Corrientes 1234, CABA" },
+    { "id": "u2", "name": "Mariano Pérez", "email": "staff@bazar.com.ar", "password": "staff123", "role": "staff", "avatar": "https://i.pravatar.cc/120?img=12", "phone": "+54 11 4555-2020", "createdAt": "2024-03-04", "address": "Av. Santa Fe 4321, CABA" },
+    { "id": "u3", "name": "Lucía Romero", "email": "cliente@bazar.com.ar", "password": "cliente123", "role": "customer", "avatar": "https://i.pravatar.cc/120?img=32", "phone": "+54 11 4555-3030", "createdAt": "2024-06-22", "address": "Cabildo 2100, CABA" },
+    { "id": "u4", "name": "Tomás Giménez", "email": "tomas@mail.com", "password": "demo1234", "role": "customer", "avatar": "https://i.pravatar.cc/120?img=15", "phone": "+54 11 4222-7711", "createdAt": "2024-07-15", "address": "Av. Rivadavia 5500, CABA" },
+    { "id": "u5", "name": "Camila Funes", "email": "camila@mail.com", "password": "demo1234", "role": "customer", "avatar": "https://i.pravatar.cc/120?img=44", "phone": "+54 11 4111-9090", "createdAt": "2024-08-02", "address": "Honduras 4800, Palermo, CABA" },
+    { "id": "u6", "name": "Brenda Suárez", "email": "brenda@bazar.com.ar", "password": "staff123", "role": "staff", "avatar": "https://i.pravatar.cc/120?img=20", "phone": "+54 11 4555-4040", "createdAt": "2024-04-18", "address": "Av. Pueyrredón 900, CABA" }
+  ],
+  "categories": [
+    { "id": "c1", "name": "Cocina", "slug": "cocina", "icon": "ChefHat", "description": "Todo para tu cocina" },
+    { "id": "c2", "name": "Hogar", "slug": "hogar", "icon": "Home", "description": "Decoración y organización" },
+    { "id": "c3", "name": "Bazar", "slug": "bazar", "icon": "Coffee", "description": "Vajilla, mates y más" },
+    { "id": "c4", "name": "Jardín", "slug": "jardin", "icon": "Flower2", "description": "Plantas y exteriores" },
+    { "id": "c5", "name": "Baño", "slug": "bano", "icon": "Bath", "description": "Accesorios y textiles" },
+    { "id": "c6", "name": "Iluminación", "slug": "iluminacion", "icon": "Lamp", "description": "Lámparas y deco lumínica" }
+  ],
+  "products": [
+    { "id": "p1", "name": "Set de ollas antiadherentes Essen", "slug": "set-ollas-essen", "categoryId": "c1", "price": 189000, "discountId": "d1", "stock": 14, "rating": 4.8, "reviews": 124, "brand": "Essen", "sku": "ESN-3PCS", "description": "Set premium de 3 ollas antiadherentes con tapas de vidrio. Aptas para inducción.", "images": ["https://images.unsplash.com/photo-1584990347449-a8d3a4f6c63b?w=800", "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800"], "tags": ["cocina", "ollas", "essen"], "featured": true, "createdAt": "2025-01-12" },
+    { "id": "p2", "name": "Mate imperial con virola alpaca", "slug": "mate-imperial-alpaca", "categoryId": "c3", "price": 24500, "discountId": null, "stock": 38, "rating": 4.9, "reviews": 312, "brand": "La Coronilla", "sku": "MATE-IMP-01", "description": "Mate de calabaza curado, con virola y base de alpaca cincelada artesanalmente.", "images": ["https://images.unsplash.com/photo-1565600444102-176d1e2f9b1c?w=800", "https://images.unsplash.com/photo-1610375461246-83df859d849d?w=800"], "tags": ["mate", "bazar", "argentino"], "featured": true, "createdAt": "2025-02-03" },
+    { "id": "p3", "name": "Juego de copas cristal x6", "slug": "copas-cristal-x6", "categoryId": "c3", "price": 32900, "discountId": "d2", "stock": 22, "rating": 4.6, "reviews": 88, "brand": "Rigolleau", "sku": "RIG-COPA-6", "description": "Set de 6 copas de cristal soplado, ideales para vino tinto.", "images": ["https://images.unsplash.com/photo-1510972527921-ce03766a1cf1?w=800"], "tags": ["copas", "cristal", "vino"], "featured": false, "createdAt": "2025-02-20" },
+    { "id": "p4", "name": "Cafetera moka italiana 6 tazas", "slug": "cafetera-moka-6", "categoryId": "c1", "price": 28900, "discountId": null, "stock": 41, "rating": 4.7, "reviews": 201, "brand": "Bialetti", "sku": "BIA-6T", "description": "La clásica cafetera italiana en aluminio pulido. Para 6 tazas de café espresso.", "images": ["https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=800"], "tags": ["café", "cafetera", "italiana"], "featured": true, "createdAt": "2025-03-01" },
+    { "id": "p5", "name": "Juego de sábanas King 200 hilos", "slug": "sabanas-king-200", "categoryId": "c2", "price": 58900, "discountId": "d1", "stock": 18, "rating": 4.5, "reviews": 64, "brand": "Palette", "sku": "PAL-SAB-K", "description": "Set de sábanas king de 200 hilos, 100% algodón peinado.", "images": ["https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=800"], "tags": ["hogar", "sábanas", "dormitorio"], "featured": false, "createdAt": "2025-03-15" },
+    { "id": "p6", "name": "Lámpara colgante minimalista", "slug": "lampara-colgante-mini", "categoryId": "c6", "price": 45000, "discountId": null, "stock": 9, "rating": 4.4, "reviews": 37, "brand": "Luminé", "sku": "LUM-COL-01", "description": "Lámpara colgante de diseño nórdico en metal mate. Apta LED E27.", "images": ["https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800"], "tags": ["iluminación", "decoración"], "featured": true, "createdAt": "2025-04-10" },
+    { "id": "p7", "name": "Maceta de cerámica artesanal", "slug": "maceta-ceramica", "categoryId": "c4", "price": 14500, "discountId": null, "stock": 56, "rating": 4.8, "reviews": 142, "brand": "Tierra Viva", "sku": "TV-MAC-01", "description": "Maceta hecha a mano por artesanos de San Telmo. Pieza única.", "images": ["https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800"], "tags": ["jardín", "cerámica"], "featured": false, "createdAt": "2025-04-22" },
+    { "id": "p8", "name": "Toallón premium 500gr", "slug": "toallon-premium", "categoryId": "c5", "price": 18900, "discountId": "d3", "stock": 33, "rating": 4.6, "reviews": 95, "brand": "Arco Iris", "sku": "AI-TOA-500", "description": "Toallón ultra absorbente, 70x140cm, 100% algodón.", "images": ["https://images.unsplash.com/photo-1620626011761-996317b8d101?w=800"], "tags": ["baño", "toallas"], "featured": false, "createdAt": "2025-05-05" },
+    { "id": "p9", "name": "Cuchillos profesionales x5", "slug": "cuchillos-prof-x5", "categoryId": "c1", "price": 87000, "discountId": "d2", "stock": 11, "rating": 4.9, "reviews": 178, "brand": "Tramontina", "sku": "TRA-K5", "description": "Set de 5 cuchillos profesionales acero inoxidable con taco de madera.", "images": ["https://images.unsplash.com/photo-1593618998160-e34014e67546?w=800"], "tags": ["cocina", "cuchillos"], "featured": true, "createdAt": "2025-05-18" },
+    { "id": "p10", "name": "Vajilla porcelana 24 piezas", "slug": "vajilla-porcelana-24", "categoryId": "c3", "price": 119000, "discountId": null, "stock": 7, "rating": 4.7, "reviews": 56, "brand": "Tsuji", "sku": "TSJ-24", "description": "Vajilla blanca de porcelana fina, servicio para 6 personas.", "images": ["https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800"], "tags": ["vajilla", "porcelana"], "featured": true, "createdAt": "2025-06-01" },
+    { "id": "p11", "name": "Organizador modular x4 cajones", "slug": "organizador-modular", "categoryId": "c2", "price": 39900, "discountId": null, "stock": 24, "rating": 4.3, "reviews": 41, "brand": "Plástica", "sku": "PLS-ORG-4", "description": "Organizador modular con 4 cajones, ideal para closet u oficina.", "images": ["https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800"], "tags": ["hogar", "organización"], "featured": false, "createdAt": "2025-06-12" },
+    { "id": "p12", "name": "Velador LED táctil", "slug": "velador-led-tactil", "categoryId": "c6", "price": 21500, "discountId": "d3", "stock": 29, "rating": 4.5, "reviews": 73, "brand": "Luminé", "sku": "LUM-VEL-01", "description": "Velador con regulación táctil, 3 temperaturas de luz y puerto USB.", "images": ["https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800"], "tags": ["iluminación", "led"], "featured": false, "createdAt": "2025-06-28" }
+  ],
+  "discounts": [
+    { "id": "d1", "code": "OTOÑO15", "percentage": 15, "active": true, "validUntil": "2026-12-31", "description": "15% OFF temporada otoño" },
+    { "id": "d2", "code": "CRISTAL20", "percentage": 20, "active": true, "validUntil": "2026-09-30", "description": "20% OFF selección bazar" },
+    { "id": "d3", "code": "BANO10", "percentage": 10, "active": true, "validUntil": "2026-12-31", "description": "10% OFF baño y textiles" }
+  ],
+  "orders": [
+    { "id": "o1", "userId": "u3", "status": "delivered", "total": 213500, "paymentMethod": "Mercado Pago", "createdAt": "2026-04-10", "shippingAddress": "Cabildo 2100, CABA", "items": [{ "productId": "p1", "qty": 1, "price": 160650 }, { "productId": "p2", "qty": 1, "price": 24500 }, { "productId": "p7", "qty": 2, "price": 14500 }] },
+    { "id": "o2", "userId": "u4", "status": "shipped", "total": 87000, "paymentMethod": "Visa", "createdAt": "2026-05-02", "shippingAddress": "Av. Rivadavia 5500, CABA", "items": [{ "productId": "p9", "qty": 1, "price": 69600 }, { "productId": "p4", "qty": 1, "price": 17400 }] },
+    { "id": "o3", "userId": "u5", "status": "pending", "total": 119000, "paymentMethod": "Transferencia", "createdAt": "2026-05-18", "shippingAddress": "Honduras 4800, CABA", "items": [{ "productId": "p10", "qty": 1, "price": 119000 }] },
+    { "id": "o4", "userId": "u3", "status": "processing", "total": 67400, "paymentMethod": "Mercado Pago", "createdAt": "2026-05-21", "shippingAddress": "Cabildo 2100, CABA", "items": [{ "productId": "p4", "qty": 1, "price": 28900 }, { "productId": "p12", "qty": 1, "price": 19350 }, { "productId": "p8", "qty": 1, "price": 17010 }] }
+  ],
+  "reviews": [
+    { "id": "rv1", "productId": "p1", "userId": "u3", "rating": 5, "comment": "Excelentes ollas, vienen perfectas para cocinar todos los días.", "createdAt": "2026-04-15" },
+    { "id": "rv2", "productId": "p2", "userId": "u4", "rating": 5, "comment": "El mate es hermoso, viene curado y se nota la calidad.", "createdAt": "2026-04-20" },
+    { "id": "rv3", "productId": "p4", "userId": "u5", "rating": 4, "comment": "Café perfecto, aunque tarda un poco en calentar.", "createdAt": "2026-05-03" },
+    { "id": "rv4", "productId": "p9", "userId": "u3", "rating": 5, "comment": "Filo increíble, vienen con taco de madera muy bien hecho.", "createdAt": "2026-05-10" }
+  ],
+  "favorites": [
+    { "id": "f1", "userId": "u3", "productId": "p2" },
+    { "id": "f2", "userId": "u3", "productId": "p6" },
+    { "id": "f3", "userId": "u4", "productId": "p9" }
+  ],
+  "notifications": [
+    { "id": "n1", "userId": "u1", "title": "Stock bajo", "message": "El producto 'Vajilla porcelana 24 piezas' tiene stock menor a 10.", "read": false, "createdAt": "2026-05-19" },
+    { "id": "n2", "userId": "u1", "title": "Nueva orden", "message": "Pedido #o3 esperando confirmación.", "read": false, "createdAt": "2026-05-18" },
+    { "id": "n3", "userId": "u3", "title": "Tu pedido fue enviado", "message": "Pedido #o1 entregado con éxito.", "read": true, "createdAt": "2026-04-12" }
+  ],
+  "auditLog": [
+    { "id": "a1", "userId": "u1", "action": "product.update", "entity": "p1", "createdAt": "2026-05-01" },
+    { "id": "a2", "userId": "u2", "action": "order.ship", "entity": "o2", "createdAt": "2026-05-02" }
+  ],
+  "settings": {
+    "storeName": "Bazar Porteño",
+    "currency": "ARS",
+    "city": "CABA",
+    "country": "Argentina",
+    "email": "hola@bazarporteno.com.ar",
+    "phone": "+54 11 4555-0000",
+    "address": "Av. Corrientes 1234, CABA"
+  }
+}
